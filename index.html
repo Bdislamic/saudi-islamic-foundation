@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>সৌদি ইসলামিক ফাউন্ডেশন - থ্রিডি সহায়তা পোর্টাল</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #031a12;
+      --bg-card: #06291d;
+      --bg-input: #02130d;
+      --gold-1: #fff3b0;
+      --gold-2: #e0b23e;
+      --gold-3: #9a6b14;
+      --text-main: #f4fbf7;
+      --text-muted: #b7d7c8;
+      --border-gold: rgba(224, 178, 62, 0.34);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+      perspective: 1400px;
+    }
+
+    .arabic {
+      font-family: 'Amiri', serif;
+    }
+
+    /* 3D Motion Background Stage */
+    .stage-3d {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 50% 5%, rgba(224, 178, 62, 0.16), transparent 50%),
+        radial-gradient(circle at 15% 75%, rgba(16, 185, 129, 0.12), transparent 45%),
+        radial-gradient(circle at 85% 65%, rgba(224, 178, 62, 0.1), transparent 45%),
+        linear-gradient(180deg, #042117 0%, #02130d 100%);
+      overflow: hidden;
+    }
+
+    .grid-pattern {
+      position: absolute;
+      inset: -20%;
+      background-image:
+        linear-gradient(rgba(224, 178, 62, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(224, 178, 62, 0.05) 1px, transparent 1px);
+      background-size: 46px 46px;
+      transform: rotateX(58deg) translateY(-10%);
+      transform-origin: center top;
+      animation: gridDrift 24s linear infinite;
+    }
+
+    .ring-3d {
+      position: absolute;
+      border-radius: 50%;
+      border: 1.5px solid rgba(224, 178, 62, 0.2);
+      box-shadow: inset 0 0 28px rgba(224, 178, 62, 0.07), 0 0 35px rgba(224, 178, 62, 0.06);
+      pointer-events: none;
+    }
+
+    .ring-1 {
+      width: 340px;
+      height: 340px;
+      top: 40px;
+      left: 50%;
+      margin-left: -170px;
+      animation: spin3dA 18s linear infinite;
+    }
+
+    .ring-2 {
+      width: 250px;
+      height: 250px;
+      top: 52%;
+      right: -60px;
+      border-style: dashed;
+      animation: spin3dB 22s linear infinite;
+    }
+
+    .ring-3 {
+      width: 210px;
+      height: 210px;
+      bottom: 8%;
+      left: -50px;
+      animation: spin3dA 16s linear infinite reverse;
+    }
+
+    @keyframes gridDrift {
+      0% { background-position: 0 0, 0 0; }
+      100% { background-position: 0 184px, 0 184px; }
+    }
+
+    @keyframes spin3dA {
+      0% { transform: rotateX(65deg) rotateY(15deg) rotateZ(0deg); }
+      100% { transform: rotateX(65deg) rotateY(15deg) rotateZ(360deg); }
+    }
+
+    @keyframes spin3dB {
+      0% { transform: rotateX(45deg) rotateY(-30deg) rotateZ(0deg); }
+      100% { transform: rotateX(45deg) rotateY(-30deg) rotateZ(-360deg); }
+    }
+
+    @keyframes float3d {
+      0%, 100% { transform: translateY(0px) rotateY(-4deg); }
+      50% { transform: translateY(-9px) rotateY(4deg); }
+    }
+
+    /* Policy Banner */
+    .policy-bar {
+      background: linear-gradient(90deg, #073827, #0c5239, #073827);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 11px 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--gold-1);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    /* 3D Tilt Card */
+    .card-3d {
+      background: linear-gradient(155deg, rgba(9, 52, 37, 0.9), rgba(3, 24, 17, 0.95));
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      padding: 24px 20px;
+      margin-bottom: 22px;
+      box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 243, 176, 0.18);
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card-3d:hover {
+      border-color: rgba(255, 243, 176, 0.55);
+      box-shadow:
+        0 26px 55px rgba(0, 0, 0, 0.65),
+        0 0 25px rgba(224, 178, 62, 0.12),
+        inset 0 1px 0 rgba(255, 243, 176, 0.28);
+    }
+
+    /* Hero Header */
+    .hero {
+      text-align: center;
+      padding: 14px 10px 24px;
+    }
+
+    .bismillah {
+      font-size: 30px;
+      color: var(--gold-1);
+      text-shadow: 0 4px 16px rgba(224, 178, 62, 0.35);
+      margin-bottom: 12px;
+    }
+
+    .emblem-3d {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 16px;
+      display: grid;
+      place-items: center;
+      animation: float3d 5s ease-in-out infinite;
+      filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.55));
+    }
+
+    .badge-pill {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(224, 178, 62, 0.12);
+      border: 1px solid rgba(224, 178, 62, 0.4);
+      color: var(--gold-1);
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .gold-title {
+      font-size: clamp(26px, 6vw, 40px);
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff8cc 0%, #f0c44d 45%, #b98219 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 15px;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* Quote & Details */
+    .quote-box {
+      text-align: center;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(2, 19, 13, 0.65);
+      border: 1px solid rgba(224, 178, 62, 0.25);
+      margin-bottom: 18px;
+    }
+
+    .quote-text {
+      font-size: 17px;
+      color: var(--gold-1);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .quote-ref {
+      font-size: 13px;
+      color: var(--gold-2);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .info-item {
+      background: rgba(2, 19, 13, 0.72);
+      border: 1px solid rgba(224, 178, 62, 0.22);
+      border-radius: 16px;
+      padding: 14px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .info-item:hover {
+      transform: translateY(-4px) translateZ(8px);
+      border-color: var(--gold-2);
+    }
+
+    .info-item h4 {
+      color: var(--gold-1);
+      font-size: 15px;
+      margin-bottom: 5px;
+    }
+
+    .info-item p {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* Section Headings */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(224, 178, 62, 0.22);
+    }
+
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--gold-1);
+    }
+
+    .step-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fff099, #c99224);
+      color: #031a12;
+      font-weight: 700;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(224, 178, 62, 0.35);
+    }
+
+    .fee-pill {
+      background: rgba(224, 178, 62, 0.15);
+      border: 1px solid var(--gold-2);
+      color: var(--gold-1);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* Form Controls */
+    .field-group {
+      margin-bottom: 15px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    label.lbl {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gold-1);
+      margin-bottom: 6px;
+    }
+
+    .opt-tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+      margin-left: 6px;
+      font-weight: 500;
+    }
+
+    .req-tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(224, 178, 62, 0.15);
+      border: 1px solid rgba(224, 178, 62, 0.4);
+      color: var(--gold-1);
+      margin-left: 6px;
+      font-weight: 500;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="number"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: var(--bg-input);
+      border: 1px solid rgba(224, 178, 62, 0.3);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--gold-1);
+      box-shadow: 0 0 0 3px rgba(224, 178, 62, 0.18);
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    /* 3D Receive Channel Cards (বিকাশ / নগদ / রকেট) */
+    .channel-grid-3d {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+      perspective: 900px;
+    }
+
+    .channel-card-3d {
+      background: linear-gradient(155deg, rgba(4, 34, 24, 0.9), rgba(2, 16, 11, 0.96));
+      border: 1.5px solid rgba(224, 178, 62, 0.28);
+      border-radius: 18px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+      user-select: none;
+    }
+
+    .channel-card-3d:hover {
+      transform: translateY(-5px) rotateX(8deg);
+      border-color: rgba(255, 243, 176, 0.65);
+    }
+
+    .channel-card-3d.active {
+      background: linear-gradient(155deg, rgba(224, 178, 62, 0.22), rgba(7, 56, 39, 0.95));
+      border-color: var(--gold-1);
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5), 0 0 18px rgba(224, 178, 62, 0.28);
+    }
+
+    .ch-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .ch-bkash { background: rgba(226, 19, 110, 0.2); color: #ff77b4; border: 1px solid rgba(226, 19, 110, 0.5); }
+    .ch-nagad { background: rgba(247, 148, 29, 0.2); color: #ffb35c; border: 1px solid rgba(247, 148, 29, 0.5); }
+    .ch-rocket { background: rgba(140, 66, 219, 0.22); color: #c79bff; border: 1px solid rgba(140, 66, 219, 0.5); }
+
+    .ch-sub {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Upload Boxes */
+    .upload-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 14px;
+    }
+
+    .upload-card {
+      background: rgba(2, 19, 13, 0.78);
+      border: 1.5px dashed rgba(224, 178, 62, 0.42);
+      border-radius: 18px;
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 168px;
+    }
+
+    .upload-card:hover {
+      border-color: var(--gold-1);
+      background: rgba(8, 48, 34, 0.85);
+      transform: translateY(-3px);
+    }
+
+    .upload-icon {
+      font-size: 26px;
+      margin-bottom: 6px;
+    }
+
+    .upload-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gold-1);
+    }
+
+    .upload-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .img-preview {
+      width: 100%;
+      max-height: 115px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-top: 8px;
+      border: 1px solid var(--gold-2);
+      display: none;
+    }
+
+    .file-label-name {
+      font-size: 12px;
+      color: #6ee7b7;
+      margin-top: 6px;
+      word-break: break-all;
+      display: none;
+    }
+
+    /* Payment Info Box */
+    .pay-box {
+      background: rgba(2, 19, 13, 0.85);
+      border: 1px solid rgba(224, 178, 62, 0.35);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .pay-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+
+    .num-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: rgba(9, 52, 37, 0.7);
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(224, 178, 62, 0.25);
+    }
+
+    .wallet-num {
+      font-family: monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gold-1);
+      letter-spacing: 0.5px;
+    }
+
+    .copy-btn {
+      background: rgba(224, 178, 62, 0.2);
+      border: 1px solid var(--gold-2);
+      color: var(--gold-1);
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: rgba(224, 178, 62, 0.35);
+    }
+
+    .agree-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: rgba(224, 178, 62, 0.09);
+      border: 1px solid rgba(224, 178, 62, 0.32);
+      padding: 14px;
+      border-radius: 15px;
+      margin: 16px 0;
+      font-size: 13px;
+      color: var(--gold-1);
+    }
+
+    .agree-row input {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--gold-2);
+      flex-shrink: 0;
+    }
+
+    .submit-btn-3d {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #fff1a8 0%, #e0b23e 52%, #a87414 100%);
+      color: #031a12;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(224, 178, 62, 0.35), 0 5px 0 #7a5209;
+      transform: translateY(0);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.2s ease;
+    }
+
+    .submit-btn-3d:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(224, 178, 62, 0.45), 0 7px 0 #7a5209;
+    }
+
+    .submit-btn-3d:active {
+      transform: translateY(3px);
+      box-shadow: 0 5px 12px rgba(224, 178, 62, 0.25), 0 2px 0 #7a5209;
+    }
+
+    /* Digital Receipt Result */
+    .receipt-box {
+      display: none;
+      background: linear-gradient(160deg, #073b29, #031d14);
+      border: 2px solid var(--gold-1);
+      border-radius: 22px;
+      padding: 22px;
+      margin-top: 22px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65);
+    }
+
+    .receipt-head {
+      text-align: center;
+      border-bottom: 1px dashed rgba(255, 243, 176, 0.4);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .receipt-head h3 {
+      color: var(--gold-1);
+      font-size: 20px;
+    }
+
+    .r-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 14px;
+    }
+
+    .r-label {
+      color: var(--text-muted);
+    }
+
+    .r-val {
+      color: #ffffff;
+      font-weight: 600;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .print-btn {
+      margin-top: 16px;
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-1);
+      background: rgba(224, 178, 62, 0.18);
+      color: var(--gold-1);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 16px 36px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(224, 178, 62, 0.16);
+    }
+
+    @media (max-width: 480px) {
+      .channel-grid-3d {
+        gap: 8px;
+      }
+      .channel-card-3d {
+        padding: 12px 6px;
+      }
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #receiptBox, #receiptBox * { visibility: visible; }
+      #receiptBox {
+        position: fixed;
+        inset: 0;
+        margin: 0;
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 2px solid #000 !important;
+      }
+      .print-btn { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 3D Motion Background -->
+  <div class="stage-3d" aria-hidden="true">
+    <div class="grid-pattern"></div>
+    <div class="ring-3d ring-1"></div>
+    <div class="ring-3d ring-2"></div>
+    <div class="ring-3d ring-3"></div>
+  </div>
+
+  <!-- Top Policy Notice -->
+  <div class="policy-bar">
+    <strong>বিশেষ নীতিমালা:</strong> এখানে শুধুমাত্র প্রকৃত সাহায্যের জন্য আবেদন করতে হবে — সাহায্য ব্যতীত অন্য কোনো আবেদন গ্রহণযোগ্য নয়।
+  </div>
+
+  <div class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="bismillah arabic">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+
+      <!-- Custom 3D Islamic Emblem -->
+      <div class="emblem-3d">
+        <svg viewBox="0 0 120 120" width="108" height="108">
+          <defs>
+            <linearGradient id="gGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff4b8" />
+              <stop offset="50%" stop-color="#e0b23e" />
+              <stop offset="100%" stop-color="#8f5d0e" />
+            </linearGradient>
+            <linearGradient id="gGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#0b5c40" />
+              <stop offset="100%" stop-color="#032418" />
+            </linearGradient>
+          </defs>
+          <polygon points="60,4 76,20 99,20 99,43 116,60 99,77 99,100 76,100 60,116 44,100 21,100 21,77 4,60 21,43 21,20 44,20" fill="url(#gGreen)" stroke="url(#gGold)" stroke-width="2.5"/>
+          <circle cx="60" cy="60" r="38" fill="none" stroke="url(#gGold)" stroke-width="1.3" stroke-dasharray="3 3"/>
+          <path d="M38 78 V55 C38 41 60 30 60 30 C60 30 82 41 82 55 V78 Z" fill="none" stroke="url(#gGold)" stroke-width="2.2"/>
+          <path d="M60 38 C54 38 50 43 50 49 C50 55 54 60 60 60 C57 58 55 54 55 49 C55 44 57 40 60 38 Z" fill="url(#gGold)"/>
+          <polygon points="64,45 65.2,47.8 68.2,48.1 65.9,50.1 66.6,53 64,51.4 61.4,53 62.1,50.1 59.8,48.1 62.8,47.8" fill="#fff4b8"/>
+          <path d="M40 70 Q60 82 80 70" fill="none" stroke="url(#gGold)" stroke-width="2.3" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="badge-pill">مؤسسة السعودية الإسلامية • মানবিক কল্যাণ উদ্যোগ</div>
+      <h1 class="gold-title">সৌদি ইসলামিক ফাউন্ডেশন</h1>
+      <p class="hero-desc">
+        অসহায়, চিকিৎসা বঞ্চিত, এতিম ও বিপদগ্রস্ত মানুষের পাশে দাঁড়ানোর এক বিশ্বস্ত প্ল্যাটফর্ম। আপনার প্রকৃত প্রয়োজনের বিস্তারিত বিবরণ ও প্রমাণপত্রসহ নিচের ফরমে আবেদন করুন।
+      </p>
+    </header>
+
+    <!-- Humanitarian Message & Detailed Guidelines -->
+    <section class="card-3d tilt-target">
+      <div class="quote-box">
+        <p class="quote-text">“যে ব্যক্তি কোনো মুমিনের দুনিয়ার একটি কষ্ট দূর করে দেবে, আল্লাহ তাআলা কিয়ামতের দিন তার কষ্টসমূহ থেকে একটি কষ্ট দূর করে দেবেন।”</p>
+        <p class="quote-ref">— সহীহ মুসলিম</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <h4>📌 আবেদনের শর্তাবলি</h4>
+          <p>শুধুমাত্র প্রকৃত অসহায় ও সংকটাপন্ন ব্যক্তি আবেদন করতে পারবেন। মিথ্যা তথ্য বা সাহায্য ছাড়া অন্য কোনো উদ্দেশ্যে আবেদন গ্রহণযোগ্য নয়।</p>
+        </div>
+              <div class="info-item">
+          <h4>💳 আবেদন ফি ও পেমেন্ট নিয়ম</h4>
+          <p>ভুয়া আবেদন রোধ ও যাচাই প্রক্রিয়ার স্বার্থে নির্ধারিত <strong>৳ 550 টাকা</strong> আবেদন ফি বিকাশ, নগদ বা রকেটে পাঠিয়ে TrxID দিতে হবে।</p>
+        </div>
+        <div class="info-item">
+          <h4>📄 ডকুমেন্ট নির্দেশনা</h4>
+          <p>নিজের স্পষ্ট ছবি ও এনআইডি (NID) কার্ড বাধ্যতামূলক। ডাক্তারি বা অন্য কোনো রিপোর্ট থাকলে দিতে পারেন, তবে তা <strong>বাধ্যতামূলক নয়</strong>।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Application Form -->
+    <form id="appForm" class="card-3d tilt-target">
+      <!-- Step 1: Personal & Reason -->
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="step-badge">১</span>
+          <span>আবেদনকারীর তথ্য ও সাহায্যের কারণ</span>
+        </div>
+        <span class="fee-pill">আবেদন ফি: ৳ 550</span>
+      </div>
+
+      <div class="two-col">
+        <div class="field-group">
+          <label class="lbl" for="applicantName">আবেদনকারীর পূর্ণ নাম <span class="req-tag">বাধ্যতামূলক</span></label>
+          <input type="text" id="applicantName" required placeholder="NID অনুযায়ী পূর্ণ নাম লিখুন" />
+        </div>
+        <div class="field-group">
+          <label class="lbl" for="applicantPhone">মোবাইল নম্বর <span class="req-tag">বাধ্যতামূলক</span></label>
+          <input type="tel" id="applicantPhone" required placeholder="01XXXXXXXXX" />
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="field-group">
+          <label class="lbl" for="helpType">সাহায্যের ধরন <span class="req-tag">বাধ্যতামূলক</span></label>
+          <select id="helpType" required>
+            <option value="">নির্বাচন করুন</option>
+            <option value="চিকিৎসা সহায়তা">চিকিৎসা ও অপারেশন সহায়তা</option>
+            <option value="আর্থিক ও খাদ্য সহায়তা">আর্থিক ও খাদ্য সহায়তা</option>
+            <option value="শিক্ষা ও এতিম সহায়তা">শিক্ষা ও এতিম সহায়তা</option>
+            <option value="গৃহনির্মাণ ও স্বাবলম্বী">গৃহনির্মাণ বা কর্মসংস্থান সহায়তা</option>
+            <option value="অন্যান্য মানবিক সহায়তা">অন্যান্য প্রকৃত মানবিক সহায়তা</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="lbl" for="neededAmount">প্রয়োজনীয় সাহায্যের পরিমাণ (টাকা) <span class="req-tag">বাধ্যতামূলক</span></label>
+          <input type="number" id="neededAmount" min="500" required placeholder="যেমন: ১০০০০" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="lbl" for="helpDetails">কী কারণে ও কীভাবে সাহায্য চাচ্ছেন? (বিস্তারিত লিখুন) <span class="req-tag">বাধ্যতামূলক</span></label>
+        <textarea id="helpDetails" required placeholder="আপনার বর্তমান অবস্থা, কেন সাহায্য প্রয়োজন এবং এই টাকা কোথায় খরচ করবেন তা বিস্তারিত লিখুন..."></textarea>
+      </div>
+
+      <!-- Step 2: Receive Channel (বিকাশ / নগদ / রকেট) -->
+      <div class="sec-head" style="margin-top: 22px;">
+        <div class="sec-title">
+          <span class="step-badge">২</span>
+          <span>যে মাধ্যমে সাহায্য নিতে চান</span>
+        </div>
+      </div>
+
+      <p class="pay-note">
+        অনুমোদিত হলে আপনি কোন মাধ্যমে সাহায্য গ্রহণ করতে চান, নিচের ৩ডি কার্ড থেকে <strong>বিকাশ</strong>, <strong>নগদ</strong> অথবা <strong>রকেট</strong> নির্বাচন করুন:
+      </p>
+
+      <div class="channel-grid-3d">
+        <div class="channel-card-3d active" id="ch-বিকাশ" onclick="chooseReceiveChannel('বিকাশ')">
+          <span class="ch-badge ch-bkash">বিকাশ (bKash)</span>
+          <span class="ch-sub">বিকাশে সাহায্য নিন</span>
+        </div>
+        <div class="channel-card-3d" id="ch-নগদ" onclick="chooseReceiveChannel('নগদ')">
+          <span class="ch-badge ch-nagad">নগদ (Nagad)</span>
+          <span class="ch-sub">নগদে সাহায্য নিন</span>
+        </div>
+        <div class="channel-card-3d" id="ch-রকেট" onclick="chooseReceiveChannel('রকেট')">
+          <span class="ch-badge ch-rocket">রকেট (Rocket)</span>
+          <span class="ch-sub">রকেটে সাহায্য নিন</span>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="field-group">
+          <label class="lbl" for="receiveNumber"><span id="receiveChannelLabel">বিকাশ</span> একাউন্ট নম্বর <span class="req-tag">বাধ্যতামূলক</span></label>
+          <input type="tel" id="receiveNumber" required placeholder="যে নম্বরে সাহায্য পাবেন (01XXXXXXXXX)" />
+        </div>
+        <div class="field-group">
+          <label class="lbl" for="accountType">একাউন্টের ধরন <span class="req-tag">বাধ্যতামূলক</span></label>
+          <select id="accountType" required>
+            <option value="Personal">Personal (পার্সোনাল)</option>
+            <option value="Agent">Agent (এজেন্ট)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Step 3: Documents (Photo + NID Mandatory, Report Optional) -->
+      <div class="sec-head" style="margin-top: 22px;">
+        <div class="sec-title">
+          <span class="step-badge">৩</span>
+          <span>আইডি কার্ড, ছবি ও রিপোর্ট জমা</span>
+        </div>
+      </div>
+
+      <div class="upload-grid">
+        <!-- Applicant Photo -->
+        <label class="upload-card" for="photoFile">
+          <div class="upload-icon">🖼️</div>
+          <div class="upload-title">আবেদনকারীর ছবি <span class="req-tag">বাধ্যতামূলক</span></div>
+          <div class="upload-hint">স্পষ্ট ছবি (JPG / PNG)</div>
+          <img id="prevPhoto" class="img-preview" alt="ছবি প্রিভিউ" />
+          <span id="namePhoto" class="file-label-name"></span>
+          <input type="file" id="photoFile" accept="image/*" required hidden onchange="handlePreview(this, 'prevPhoto', 'namePhoto', true)" />
+        </label>
+
+        <!-- NID Card -->
+        <label class="upload-card" for="nidFile">
+          <div class="upload-icon">🪪</div>
+          <div class="upload-title">এনআইডি (NID) কার্ড <span class="req-tag">বাধ্যতামূলক</span></div>
+          <div class="upload-hint">আইডি কার্ডের স্পষ্ট ছবি</div>
+          <img id="prevNid" class="img-preview" alt="NID প্রিভিউ" />
+          <span id="nameNid" class="file-label-name"></span>
+          <input type="file" id="nidFile" accept="image/*" required hidden onchange="handlePreview(this, 'prevNid', 'nameNid', true)" />
+        </label>
+
+        <!-- Optional Medical / Any Report -->
+        <label class="upload-card" for="reportFile">
+          <div class="upload-icon">📋</div>
+          <div class="upload-title">ডাক্তারি বা যেকোনো রিপোর্ট <span class="opt-tag">ঐচ্ছিক</span></div>
+          <div class="upload-hint">বাধ্যতামূলক নয় — থাকলে দিন</div>
+          <img id="prevReport" class="img-preview" alt="রিপোর্ট প্রিভিউ" />
+          <span id="nameReport" class="file-label-name"></span>
+          <input type="file" id="reportFile" accept="image/*,.pdf" hidden onchange="handlePreview(this, 'prevReport', 'nameReport', false)" />
+        </label>
+      </div>
+
+      <!-- Step 4: Online Application Fee Payment -->
+      <div class="sec-head" style="margin-top: 24px;">
+        <div class="sec-title">
+          <span class="step-badge">৪</span>
+          <span>অনলাইন আবেদন ফি পরিশোধ (৳ 550)</span>
+        </div>
+      </div>
+
+      <div class="pay-box">
+        <p class="pay-note">
+          আবেদন জমা দেওয়ার জন্য নির্ধারিত <strong>৳ 550 টাকা</strong> অনলাইন আবেদন ফি নিচের যেকোনো একটি মাধ্যমে <strong>Send Money</strong> করুন। টাকা পাঠানোর পর যে নম্বর থেকে পাঠিয়েছেন এবং <strong>Transaction ID (TrxID)</strong> নিচে লিখুন।
+        </p>
+
+        <div class="two-col" style="margin-bottom: 12px;">
+          <div class="field-group" style="margin-bottom: 0;">
+            <label class="lbl" for="feeMethod">ফি পরিশোধের মাধ্যম</label>
+            <select id="feeMethod" onchange="updateMerchantNumber()">
+              <option value="bKash" data-num="01834709425">বিকাশ (bKash Personal)</option>
+              <option value="Nagad" data-num="01800-000000">নগদ (Nagad Personal)</option>
+              <option value="Rocket" data-num="01900-000000">রকেট (Rocket Personal)</option>
+            </select>
+          </div>
+
+          <div class="field-group" style="margin-bottom: 0;">
+            <label class="lbl">পেমেন্ট নম্বর (৳ 550 Send Money)</label>
+            <div class="num-row">
+              <span class="wallet-num" id="merchantNum">01700-000000</span>
+              <button type="button" class="copy-btn" onclick="copyWalletNum()" id="copyBtn">কপি করুন</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field-group" style="margin-bottom: 0;">
+            <label class="lbl" for="senderNum">যে নম্বর থেকে ফি পাঠিয়েছেন <span class="req-tag">বাধ্যতামূলক</span></label>
+            <input type="tel" id="senderNum" required placeholder="01XXXXXXXXX" />
+          </div>
+          <div class="field-group" style="margin-bottom: 0;">
+            <label class="lbl" for="trxId">ট্রানজেকশন আইডি (TrxID) <span class="req-tag">বাধ্যতামূলক</span></label>
+            <input type="text" id="trxId" required placeholder="যেমন: 9X4K2M7P" style="text-transform: uppercase;" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Declaration -->
+      <label class="agree-row">
+        <input type="checkbox" id="agreeCheck" required />
+        <span>
+          আমি ঘোষণা করছি যে, আমি প্রকৃত সাহায্যের উদ্দেশ্যে এই আবেদন করছি এবং আমার দেওয়া তথ্য, ছবি ও এনআইডি সঠিক। সাহায্য ছাড়া অন্য কোনো উদ্দেশ্যে এই আবেদন নয়।
+        </span>
+      </label>
+
+      <button type="submit" class="submit-btn-3d">আবেদন ও ফি জমা দিন</button>
+    </form>
+
+    <!-- Digital Receipt Output -->
+    <div id="receiptBox" class="receipt-box">
+      <div class="receipt-head">
+        <h3>সৌদি ইসলামিক ফাউন্ডেশন</h3>
+        <p style="font-size: 13px; color: #a7f3d0;">আবেদন ও ফি জমার ডিজিটাল রসিদ</p>
+      </div>
+      <div id="receiptRows"></div>
+      <button type="button" class="print-btn" onclick="window.print()">রসিদ প্রিন্ট / PDF সেভ করুন</button>
+    </div>
+  </div>
+
+  <footer>
+    <strong>সৌদি ইসলামিক ফাউন্ডেশন (Saudi Islamic Foundation)</strong><br />
+    শুধুমাত্র প্রকৃত মানবিক সহায়তার আবেদন গ্রহণযোগ্য।
+  </footer>
+
+  <script>
+    let selectedReceiveChannel = 'বিকাশ';
+
+    function chooseReceiveChannel(channel) {
+      selectedReceiveChannel = channel;
+      document.getElementById('receiveChannelLabel').textContent = channel;
+      document.querySelectorAll('.channel-card-3d').forEach(card => {
+        card.classList.remove('active');
+      });
+      document.getElementById('ch-' + channel).classList.add('active');
+    }
+
+    function updateMerchantNumber() {
+      const sel = document.getElementById('feeMethod');
+      const num = sel.options[sel.selectedIndex].getAttribute('data-num');
+      document.getElementById('merchantNum').textContent = num;
+    }
+
+    function copyWalletNum() {
+      const text = document.getElementById('merchantNum').textContent.replace(/-/g, '');
+      navigator.clipboard.writeText(text);
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = 'কপি হয়েছে';
+      setTimeout(() => { btn.textContent = 'কপি করুন'; }, 1800);
+    }
+
+    function handlePreview(input, imgId, labelId, isImage) {
+      const img = document.getElementById(imgId);
+      const lbl = document.getElementById(labelId);
+      if (!input.files || !input.files[0]) return;
+
+      const file = input.files[0];
+      lbl.textContent = 'ফাইল: ' + file.name;
+      lbl.style.display = 'block';
+
+      if (isImage || file.type.startsWith('image/')) {
+        img.src = URL.createObjectURL(file);
+        img.style.display = 'block';
+      } else {
+        img.style.display = 'none';
+      }
+    }
+
+    // Subtle 3D Tilt on Desktop/Pointer devices
+    document.querySelectorAll('.tilt-target').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        if (window.innerWidth < 768) return;
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      });
+    });
+
+    // Submit & Generate Receipt
+    document.getElementById('appForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const appCode = 'SIF-' + Math.floor(100000 + Math.random() * 900000);
+      const name = document.getElementById('applicantName').value.trim();
+      const phone = document.getElementById('applicantPhone').value.trim();
+      const helpType = document.getElementById('helpType').value;
+      const amount = document.getElementById('neededAmount').value;
+      const reason = document.getElementById('helpDetails').value.trim();
+      const recNum = document.getElementById('receiveNumber').value.trim();
+      const accType = document.getElementById('accountType').value;
+      const feeMethod = document.getElementById('feeMethod').value;
+      const senderNum = document.getElementById('senderNum').value.trim();
+      const trxId = document.getElementById('trxId').value.trim().toUpperCase();
+
+      const reportFile = document.getElementById('reportFile').files[0];
+      const reportStatus = reportFile ? reportFile.name : 'দেওয়া হয়নি (ঐচ্ছিক)';
+
+      const rows = [
+        ['আবেদন নম্বর', appCode],
+        ['আবেদনকারীর নাম', name],
+        ['মোবাইল নম্বর', phone],
+        ['সাহায্যের ধরন', helpType],
+        ['প্রয়োজনীয় পরিমাণ', '৳ ' + Number(amount).toLocaleString('bn-BD') + ' টাকা'],
+        ['সাহায্যের কারণ', reason],
+        ['সাহায্য নেওয়ার মাধ্যম', `${selectedReceiveChannel} (${accType}) - ${recNum}`],
+        ['ছবি ও NID', 'সংযুক্ত করা হয়েছে'],
+        ['রিপোর্ট ডকুমেন্ট', reportStatus],
+        ['আবেদন ফি', '৳ 550 টাকা'],
+        ['পেমেন্ট মাধ্যম ও TrxID', `${feeMethod} | ${trxId} (প্রেরক: ${senderNum})`],
+        ['সময়', new Date().toLocaleString('bn-BD')]
+      ];
+
+      document.getElementById('receiptRows').innerHTML = rows
+        .map(([k, v]) => `<div class="r-row"><span class="r-label">${k}</span><span class="r-val">${v}</span></div>`)
+        .join('');
+
+      const receipt = document.getElementById('receiptBox');
+      receipt.style.display = 'block';
+      receipt.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  </script>
+</body>
+</html>
