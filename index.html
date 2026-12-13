@@ -742,7 +742,7 @@
         </div>
               <div class="info-item">
           <h4>💳 আবেদন ফি ও পেমেন্ট নিয়ম</h4>
-          <p>ভুয়া আবেদন রোধ ও যাচাই প্রক্রিয়ার স্বার্থে নির্ধারিত <strong>৳ 550 টাকা</strong> আবেদন ফি বিকাশ, নগদ বা রকেটে পাঠিয়ে TrxID দিতে হবে।</p>
+          <p>ভুয়া আবেদন রোধ ও যাচাই প্রক্রিয়ার স্বার্থে নির্ধারিত <strong>৳ 3000 টাকা</strong> আবেদন ফি বিকাশ, নগদ বা রকেটে পাঠিয়ে TrxID দিতে হবে।</p>
         </div>
         <div class="info-item">
           <h4>📄 ডকুমেন্ট নির্দেশনা</h4>
@@ -759,7 +759,7 @@
           <span class="step-badge">১</span>
           <span>আবেদনকারীর তথ্য ও সাহায্যের কারণ</span>
         </div>
-        <span class="fee-pill">আবেদন ফি: ৳ 550</span>
+        <span class="fee-pill">আবেদন ফি: ৳ 3000</span>
       </div>
 
       <div class="two-col">
@@ -881,13 +881,13 @@
       <div class="sec-head" style="margin-top: 24px;">
         <div class="sec-title">
           <span class="step-badge">৪</span>
-          <span>অনলাইন আবেদন ফি পরিশোধ (৳ 550)</span>
+          <span>অনলাইন আবেদন ফি পরিশোধ (৳ 3000)</span>
         </div>
       </div>
 
       <div class="pay-box">
         <p class="pay-note">
-          আবেদন জমা দেওয়ার জন্য নির্ধারিত <strong>৳ 550 টাকা</strong> অনলাইন আবেদন ফি নিচের যেকোনো একটি মাধ্যমে <strong>Send Money</strong> করুন। টাকা পাঠানোর পর যে নম্বর থেকে পাঠিয়েছেন এবং <strong>Transaction ID (TrxID)</strong> নিচে লিখুন।
+          আবেদন জমা দেওয়ার জন্য নির্ধারিত <strong>৳ 3000 টাকা</strong> অনলাইন আবেদন ফি নিচের যেকোনো একটি মাধ্যমে <strong>Send Money</strong> করুন। টাকা পাঠানোর পর যে নম্বর থেকে পাঠিয়েছেন এবং <strong>Transaction ID (TrxID)</strong> নিচে লিখুন।
         </p>
 
         <div class="two-col" style="margin-bottom: 12px;">
@@ -895,13 +895,11 @@
             <label class="lbl" for="feeMethod">ফি পরিশোধের মাধ্যম</label>
             <select id="feeMethod" onchange="updateMerchantNumber()">
               <option value="bKash" data-num="01834709425">বিকাশ (bKash Personal)</option>
-              <option value="Nagad" data-num="01800-000000">নগদ (Nagad Personal)</option>
-              <option value="Rocket" data-num="01900-000000">রকেট (Rocket Personal)</option>
             </select>
           </div>
 
           <div class="field-group" style="margin-bottom: 0;">
-            <label class="lbl">পেমেন্ট নম্বর (৳ 550 Send Money)</label>
+            <label class="lbl">পেমেন্ট নম্বর (৳ 3000 Send Money)</label>
             <div class="num-row">
               <span class="wallet-num" id="merchantNum">01700-000000</span>
               <button type="button" class="copy-btn" onclick="copyWalletNum()" id="copyBtn">কপি করুন</button>
@@ -1034,7 +1032,7 @@
         ['সাহায্য নেওয়ার মাধ্যম', `${selectedReceiveChannel} (${accType}) - ${recNum}`],
         ['ছবি ও NID', 'সংযুক্ত করা হয়েছে'],
         ['রিপোর্ট ডকুমেন্ট', reportStatus],
-        ['আবেদন ফি', '৳ 550 টাকা'],
+        ['আবেদন ফি', '৳ 3000 টাকা'],
         ['পেমেন্ট মাধ্যম ও TrxID', `${feeMethod} | ${trxId} (প্রেরক: ${senderNum})`],
         ['সময়', new Date().toLocaleString('bn-BD')]
       ];
